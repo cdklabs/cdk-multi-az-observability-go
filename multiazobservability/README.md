@@ -7,86 +7,86 @@ This is a CDK construct for multi-AZ observability to help detect single-AZ impa
 There is a lot of available information to think through and combine to provide signals about single-AZ impact. To simplify the setup and use reasonable defaults, this construct (available in [TypeScript](https://www.npmjs.com/package/@cdklabs/multi-az-observability), [Go](https://github.com/cdklabs/cdk-multi-az-observability-go), [Python](https://pypi.org/project/cdklabs.multi-az-observability/), [.NET](https://www.nuget.org/packages/Cdklabs.MultiAZObservability), and [Java](https://central.sonatype.com/artifact/io.github.cdklabs/cdk-multi-az-observability)) sets up the necessary observability. To use the CDK construct, you first define your service like this:
 
 ```go
-service := multiazobservability.NewService(&ServiceProps{
-	ServiceName: jsii.String("test"),
-	AvailabilityZoneNames: vpc.AvailabilityZones,
-	BaseUrl: jsii.String("http://www.example.com"),
-	FaultCountThreshold: jsii.Number(25),
-	Period: awscdk.Duration_Seconds(jsii.Number(60)),
-	LoadBalancer: loadBalancer,
-	TargetGroups: []ITargetGroup{
+service := cdklabsmultiazobservability.NewService(&ServiceProps{
+	serviceName: jsii.String("test"),
+	availabilityZoneNames: vpc.AvailabilityZones,
+	baseUrl: jsii.String("http://www.example.com"),
+	faultCountThreshold: jsii.Number(25),
+	period: awscdk.Duration_Seconds(jsii.Number(60)),
+	loadBalancer: loadBalancer,
+	targetGroups: []ITargetGroup{
 		targetGroup1,
 		targetGroup2,
 	},
-	DefaultAvailabilityMetricDetails: multiazobservability.NewServiceAvailabilityMetricDetails(&ServiceAvailabilityMetricDetailsProps{
-		MetricNamespace: jsii.String("front-end/metrics"),
-		SuccessMetricNames: []*string{
+	defaultAvailabilityMetricDetails: *cdklabsmultiazobservability.NewServiceAvailabilityMetricDetails(&ServiceAvailabilityMetricDetailsProps{
+		metricNamespace: jsii.String("front-end/metrics"),
+		successMetricNames: []*string{
 			jsii.String("Success"),
 		},
-		FaultMetricNames: []*string{
+		faultMetricNames: []*string{
 			jsii.String("Fault"),
 			jsii.String("Error"),
 		},
-		AlarmStatistic: jsii.String("Sum"),
-		Unit: awscdk.Unit_COUNT,
-		Period: awscdk.Duration_*Seconds(jsii.Number(60)),
-		EvaluationPeriods: jsii.Number(5),
-		DatapointsToAlarm: jsii.Number(3),
-		SuccessAlarmThreshold: jsii.Number(99.9),
-		FaultAlarmThreshold: jsii.Number(0.1),
-		GraphedFaultStatistics: []*string{
+		alarmStatistic: jsii.String("Sum"),
+		unit: awscdk.Unit_COUNT,
+		period: awscdk.Duration_*Seconds(jsii.Number(60)),
+		evaluationPeriods: jsii.Number(5),
+		datapointsToAlarm: jsii.Number(3),
+		successAlarmThreshold: jsii.Number(99.9),
+		faultAlarmThreshold: jsii.Number(0.1),
+		graphedFaultStatistics: []*string{
 			jsii.String("Sum"),
 		},
-		GraphedSuccessStatistics: []*string{
+		graphedSuccessStatistics: []*string{
 			jsii.String("Sum"),
 		},
 	}),
-	DefaultLatencyMetricDetails: multiazobservability.NewServiceLatencyMetricDetails(&ServiceLatencyMetricDetailsProps{
-		MetricNamespace: jsii.String("front-end/metrics"),
-		SuccessMetricNames: []*string{
+	defaultLatencyMetricDetails: *cdklabsmultiazobservability.NewServiceLatencyMetricDetails(&ServiceLatencyMetricDetailsProps{
+		metricNamespace: jsii.String("front-end/metrics"),
+		successMetricNames: []*string{
 			jsii.String("SuccessLatency"),
 		},
-		FaultMetricNames: []*string{
+		faultMetricNames: []*string{
 			jsii.String("FaultLatency"),
 		},
-		AlarmStatistic: jsii.String("p99"),
-		Unit: awscdk.Unit_MILLISECONDS,
-		Period: awscdk.Duration_*Seconds(jsii.Number(60)),
-		EvaluationPeriods: jsii.Number(5),
-		DatapointsToAlarm: jsii.Number(3),
-		SuccessAlarmThreshold: awscdk.Duration_Millis(jsii.Number(150)),
-		GraphedFaultStatistics: []*string{
+		alarmStatistic: jsii.String("p99"),
+		unit: awscdk.Unit_MILLISECONDS,
+		period: awscdk.Duration_*Seconds(jsii.Number(60)),
+		evaluationPeriods: jsii.Number(5),
+		datapointsToAlarm: jsii.Number(3),
+		successAlarmThreshold: awscdk.Duration_Millis(jsii.Number(150)),
+		graphedFaultStatistics: []*string{
 			jsii.String("p99"),
 		},
-		GraphedSuccessStatistics: []*string{
+		graphedSuccessStatistics: []*string{
 			jsii.String("p50"),
 			jsii.String("p99"),
 			jsii.String("tm99"),
 		},
 	}),
-	DefaultContributorInsightRuleDetails: multiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
-		SuccessLatencyMetricJsonPath: jsii.String("$.SuccessLatency"),
-		FaultMetricJsonPath: jsii.String("$.Faults"),
-		OperationNameJsonPath: jsii.String("$.Operation"),
-		InstanceIdJsonPath: jsii.String("$.InstanceId"),
-		AvailabilityZoneIdJsonPath: jsii.String("$.AZ-ID"),
-		LogGroups: []ILogGroup{
+	defaultContributorInsightRuleDetails: *cdklabsmultiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
+		successLatencyMetricJsonPath: jsii.String("$.SuccessLatency"),
+		faultMetricJsonPath: jsii.String("$.Faults"),
+		operationNameJsonPath: jsii.String("$.Operation"),
+		instanceIdJsonPath: jsii.String("$.InstanceId"),
+		availabilityZoneIdJsonPath: jsii.String("$.AZ-ID"),
+		logGroups: []ILogGroup{
 			logGroup,
 		},
 	}),
-	CanaryTestProps: &AddCanaryTestProps{
-		RequestCount: jsii.Number(10),
-		Schedule: jsii.String("rate(1 minute)"),
-		LoadBalancer: loadBalancer,
-		NetworkConfiguration: &NetworkConfigurationProps{
-			Vpc: vpc,
-			SubnetSelection: &SubnetSelection{
+	canaryTestProps: &AddCanaryTestProps{
+		requestCount: jsii.Number(10),
+		schedule: jsii.String("rate(1 minute)"),
+		loadBalancer: loadBalancer,
+		networkConfiguration: &NetworkConfigurationProps{
+			vpc: vpc,
+			subnetSelection: &SubnetSelection{
 				SubnetType: awscdk.SubnetType_PRIVATE_ISOLATED,
 			},
 		},
 	},
-	MinimumUnhealthyTargets: &MinimumUnhealthyTargets{
-		Percentage: jsii.Number(0.1),
+	minimumUnhealthyTargets: &MinimumUnhealthyTargets{
+		percentage: jsii.Number(0.1),
 	},
 })
 
@@ -98,7 +98,7 @@ rideOperation := map[string]interface{}{
 	"httpMethods": []*string{
 		jsii.String("GET"),
 	},
-	"serverSideContributorInsightRuleDetails": multiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
+	"serverSideContributorInsightRuleDetails": cdklabsmultiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
 		"logGroups": []ILogGroup{
 			logGroup,
 		},
@@ -108,15 +108,15 @@ rideOperation := map[string]interface{}{
 		"instanceIdJsonPath": jsii.String("$.InstanceId"),
 		"availabilityZoneIdJsonPath": jsii.String("$.AZ-ID"),
 	}),
-	"serverSideAvailabilityMetricDetails": multiazobservability.NewOperationAvailabilityMetricDetails(&OperationAvailabilityMetricDetailsProps{
+	"serverSideAvailabilityMetricDetails": cdklabsmultiazobservability.NewOperationAvailabilityMetricDetails(&OperationAvailabilityMetricDetailsProps{
 		"operationName": jsii.String("ride"),
-		"metricDimensions": multiazobservability.NewMetricDimensions(map[string]*string{
+		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultAvailabilityMetricDetails),
-	"serverSideLatencyMetricDetails": multiazobservability.NewOperationLatencyMetricDetails(&OperationLatencyMetricDetailsProps{
+	"serverSideLatencyMetricDetails": cdklabsmultiazobservability.NewOperationLatencyMetricDetails(&OperationLatencyMetricDetailsProps{
 		"operationName": jsii.String("ride"),
-		"metricDimensions": multiazobservability.NewMetricDimensions(map[string]*string{
+		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultLatencyMetricDetails),
@@ -130,7 +130,7 @@ payOperation := map[string]interface{}{
 	"httpMethods": []*string{
 		jsii.String("GET"),
 	},
-	"serverSideContributorInsightRuleDetails": multiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
+	"serverSideContributorInsightRuleDetails": cdklabsmultiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
 		"logGroups": []ILogGroup{
 			logGroup,
 		},
@@ -140,31 +140,31 @@ payOperation := map[string]interface{}{
 		"instanceIdJsonPath": jsii.String("$.InstanceId"),
 		"availabilityZoneIdJsonPath": jsii.String("$.AZ-ID"),
 	}),
-	"serverSideAvailabilityMetricDetails": multiazobservability.NewOperationAvailabilityMetricDetails(&OperationAvailabilityMetricDetailsProps{
+	"serverSideAvailabilityMetricDetails": cdklabsmultiazobservability.NewOperationAvailabilityMetricDetails(&OperationAvailabilityMetricDetailsProps{
 		"operationName": jsii.String("pay"),
-		"metricDimensions": multiazobservability.NewMetricDimensions(map[string]*string{
+		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultAvailabilityMetricDetails),
-	"serverSideLatencyMetricDetails": multiazobservability.NewOperationLatencyMetricDetails(&OperationLatencyMetricDetailsProps{
+	"serverSideLatencyMetricDetails": cdklabsmultiazobservability.NewOperationLatencyMetricDetails(&OperationLatencyMetricDetailsProps{
 		"operationName": jsii.String("pay"),
-		"metricDimensions": multiazobservability.NewMetricDimensions(map[string]*string{
+		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultLatencyMetricDetails),
 }
 
-service.AddOperation(rideOperation)
-service.AddOperation(payOperation)
+service.addOperation(rideOperation)
+service.addOperation(payOperation)
 ```
 
 Then you provide that service definition to the CDK construct.
 
 ```go
-multiazobservability.NewInstrumentedServiceMultiAZObservability(stack, jsii.String("MAZObservability"), &InstrumentedServiceMultiAZObservabilityProps{
-	CreateDashboards: jsii.Boolean(true),
-	Service: service,
-	Interval: awscdk.Duration_Minutes(jsii.Number(60)),
+cdklabsmultiazobservability.NewInstrumentedServiceMultiAZObservability(stack, jsii.String("MAZObservability"), &InstrumentedServiceMultiAZObservabilityProps{
+	createDashboards: jsii.Boolean(true),
+	service: service,
+	interval: awscdk.Duration_Minutes(jsii.Number(60)),
 })
 ```
 
@@ -173,28 +173,28 @@ You define some characteristics of the service, default values for metrics and a
 If you don't have service specific logs and custom metrics with per-AZ dimensions, you can still use the construct to evaluate ALB and/or NAT Gateway metrics to find single AZ impairments.
 
 ```go
-multiazobservability.NewBasicServiceMultiAZObservability(stack, jsii.String("MAZObservability"), &BasicServiceMultiAZObservabilityProps{
-	ApplicationLoadBalancerProps: &ApplicationLoadBalancerDetectionProps{
-		AlbTargetGroupMap: []AlbTargetGroupMap{
+cdklabsmultiazobservability.NewBasicServiceMultiAZObservability(stack, jsii.String("MAZObservability"), &BasicServiceMultiAZObservabilityProps{
+	applicationLoadBalancerProps: &ApplicationLoadBalancerDetectionProps{
+		albTargetGroupMap: []AlbTargetGroupMap{
 			&AlbTargetGroupMap{
-				ApplicationLoadBalancer: awscdk.NewApplicationLoadBalancer(stack, jsii.String("alb"), &ApplicationLoadBalancerProps{
+				applicationLoadBalancer: awscdk.NewApplicationLoadBalancer(stack, jsii.String("alb"), &ApplicationLoadBalancerProps{
 					Vpc: vpc,
 					CrossZoneEnabled: jsii.Boolean(true),
 				}),
-				TargetGroups: []ITargetGroup{
+				targetGroups: []ITargetGroup{
 					targetGroup1,
 					targetGroup2,
 				},
 			},
 		},
-		FaultCountPercentThreshold: jsii.Number(1),
-		LatencyStatistic: awscdk.Stats_Percentile(jsii.Number(99)),
-		LatencyThreshold: awscdk.Duration_Millis(jsii.Number(200)),
-		LatencyOutlierAlgorithm: multiazobservability.ApplicationLoadBalancerLatencyOutlierAlgorithm_STATIC,
-		LatencyOutlierThreshold: jsii.Number(45),
+		faultCountPercentThreshold: jsii.Number(1),
+		latencyStatistic: awscdk.Stats_Percentile(jsii.Number(99)),
+		latencyThreshold: awscdk.Duration_Millis(jsii.Number(200)),
+		latencyOutlierAlgorithm: *cdklabsmultiazobservability.ApplicationLoadBalancerLatencyOutlierAlgorithm_STATIC,
+		latencyOutlierThreshold: jsii.Number(45),
 	},
-	NatGatewayProps: &NatGatewayDetectionProps{
-		NatGateways: map[string][]CfnNatGateway{
+	natGatewayProps: &NatGatewayDetectionProps{
+		natGateways: map[string][]CfnNatGateway{
 			"us-east-1a": []CfnNatGateway{
 				natGateway1,
 			},
@@ -205,13 +205,13 @@ multiazobservability.NewBasicServiceMultiAZObservability(stack, jsii.String("MAZ
 				natGateway3,
 			},
 		},
-		PacketLossPercentThreshold: jsii.Number(0.01),
+		packetLossPercentThreshold: jsii.Number(0.01),
 	},
-	ServiceName: jsii.String("test"),
-	Period: awscdk.Duration_Seconds(jsii.Number(60)),
-	CreateDashboard: jsii.Boolean(true),
-	EvaluationPeriods: jsii.Number(5),
-	DatapointsToAlarm: jsii.Number(3),
+	serviceName: jsii.String("test"),
+	period: awscdk.Duration_Seconds(jsii.Number(60)),
+	createDashboard: jsii.Boolean(true),
+	evaluationPeriods: jsii.Number(5),
+	datapointsToAlarm: jsii.Number(3),
 })
 ```
 
