@@ -99,24 +99,24 @@ rideOperation := map[string]interface{}{
 		jsii.String("GET"),
 	},
 	"serverSideContributorInsightRuleDetails": cdklabsmultiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
-		"logGroups": []ILogGroup{
+		logGroups: []ILogGroup{
 			logGroup,
 		},
-		"successLatencyMetricJsonPath": jsii.String("$.SuccessLatency"),
-		"faultMetricJsonPath": jsii.String("$.Faults"),
-		"operationNameJsonPath": jsii.String("$.Operation"),
-		"instanceIdJsonPath": jsii.String("$.InstanceId"),
-		"availabilityZoneIdJsonPath": jsii.String("$.AZ-ID"),
+		successLatencyMetricJsonPath: jsii.String("$.SuccessLatency"),
+		faultMetricJsonPath: jsii.String("$.Faults"),
+		operationNameJsonPath: jsii.String("$.Operation"),
+		instanceIdJsonPath: jsii.String("$.InstanceId"),
+		availabilityZoneIdJsonPath: jsii.String("$.AZ-ID"),
 	}),
 	"serverSideAvailabilityMetricDetails": cdklabsmultiazobservability.NewOperationAvailabilityMetricDetails(&OperationAvailabilityMetricDetailsProps{
-		"operationName": jsii.String("ride"),
-		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
+		operationName: jsii.String("ride"),
+		metricDimensions: *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultAvailabilityMetricDetails),
 	"serverSideLatencyMetricDetails": cdklabsmultiazobservability.NewOperationLatencyMetricDetails(&OperationLatencyMetricDetailsProps{
-		"operationName": jsii.String("ride"),
-		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
+		operationName: jsii.String("ride"),
+		metricDimensions: *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultLatencyMetricDetails),
@@ -131,24 +131,24 @@ payOperation := map[string]interface{}{
 		jsii.String("GET"),
 	},
 	"serverSideContributorInsightRuleDetails": cdklabsmultiazobservability.NewContributorInsightRuleDetails(&ContributorInsightRuleDetailsProps{
-		"logGroups": []ILogGroup{
+		logGroups: []ILogGroup{
 			logGroup,
 		},
-		"successLatencyMetricJsonPath": jsii.String("$.SuccessLatency"),
-		"faultMetricJsonPath": jsii.String("$.Faults"),
-		"operationNameJsonPath": jsii.String("$.Operation"),
-		"instanceIdJsonPath": jsii.String("$.InstanceId"),
-		"availabilityZoneIdJsonPath": jsii.String("$.AZ-ID"),
+		successLatencyMetricJsonPath: jsii.String("$.SuccessLatency"),
+		faultMetricJsonPath: jsii.String("$.Faults"),
+		operationNameJsonPath: jsii.String("$.Operation"),
+		instanceIdJsonPath: jsii.String("$.InstanceId"),
+		availabilityZoneIdJsonPath: jsii.String("$.AZ-ID"),
 	}),
 	"serverSideAvailabilityMetricDetails": cdklabsmultiazobservability.NewOperationAvailabilityMetricDetails(&OperationAvailabilityMetricDetailsProps{
-		"operationName": jsii.String("pay"),
-		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
+		operationName: jsii.String("pay"),
+		metricDimensions: *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultAvailabilityMetricDetails),
 	"serverSideLatencyMetricDetails": cdklabsmultiazobservability.NewOperationLatencyMetricDetails(&OperationLatencyMetricDetailsProps{
-		"operationName": jsii.String("pay"),
-		"metricDimensions": *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
+		operationName: jsii.String("pay"),
+		metricDimensions: *cdklabsmultiazobservability.NewMetricDimensions(map[string]*string{
 			"Operation": jsii.String("ride"),
 		}, jsii.String("AZ-ID"), jsii.String("Region")),
 	}, service.defaultLatencyMetricDetails),

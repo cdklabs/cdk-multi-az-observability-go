@@ -1,12 +1,12 @@
 module github.com/cdklabs/cdk-multi-az-observability-go/multiazobservability
 
-go 1.25
+go 1.26
 
 require (
-	github.com/aws/jsii-runtime-go v1.140.0
-	github.com/aws/aws-cdk-go/awscdk/v2 v2.250.0
+	github.com/aws/jsii-runtime-go v1.144.0
+	github.com/aws/aws-cdk-go/awscdk/v2 v2.279.0
 	github.com/aws/constructs-go/constructs/v10 v10.5.1
-	github.com/cdklabs/awscdk-asset-awscli-go/awscliv1/v2 v2.2.273 // indirect
+	github.com/cdklabs/awscdk-asset-awscli-go/awscliv1/v2 v2.2.298 // indirect
 	github.com/cdklabs/awscdk-asset-node-proxy-agent-go/nodeproxyagentv6/v2 v2.1.3 // indirect
-	github.com/cdklabs/cloud-assembly-schema-go/awscdkcloudassemblyschema/v53 v53.28.0 // indirect
+	github.com/cdklabs/cloud-assembly-schema-go/awscdkcloudassemblyschema/v55 v55.7.0 // indirect
 )
